@@ -160,7 +160,7 @@ class RudlGitDbClient
 
             $objectList = $this->listObjects($scope);
             foreach ($objectList->objects as $object) {
-                $curFile = $target->withFileName($object->name);
+                $curFile = $target->withSubPath($object->name)->asFile();
                 if ( ! $curFile->exists() || $curFile->get_contents() !== $object->content) {
                     if ( ! $curFile->getDirname()->exists())
                         $curFile->getDirname()->assertDirectory(true);
